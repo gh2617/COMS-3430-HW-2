@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Web Audio Synth</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>Gustavo Hernandez: Web Audio Synth</h1>
+
+      <button id="startAudio">Start Audio</button>
+
+      <label class="control">
+        Waveform
+        <select id="waveform">
+          <option value="sine">sine</option>
+          <option value="sawtooth">sawtooth</option>
+          <option value="square">square</option>
+          <option value="triangle">triangle</option>
+        </select>
+      </label>
+    </header>
+
+    <main>
+      <p class="hint">
+        Click <b>Start Audio</b>, then play:
+        <span class="mono">A S D F G H J K L ; &apos; &#92;</span>
+        (black keys: <span class="mono">W E R Y U O P [</span>)
+      </p>
+
+      <section class="panel">
+        <div class="panelRow">
+          <label class="control">
+            Mode
+            <select id="mode">
+              <option value="basic">basic (single osc)</option>
+              <option value="additive">additive</option>
+              <option value="am">AM</option>
+              <option value="fm">FM</option>
+              <option value="mix">mix (add+am+fm)</option>
+            </select>
+          </label>
+
+          <label class="control">
+            Max Voices Headroom
+            <input id="headroom" type="range" min="0.2" max="1.0" value="0.8" step="0.01" />
+            <span class="val mono" id="headroomVal">0.80</span>
+          </label>
+        </div>
+
+        <h2 class="panelTitle">Envelope (ADSR)</h2>
+        <div class="panelGrid">
+          <label class="control">
+            Attack
+            <input id="atk" type="range" min="0.001" max="0.3" value="0.01" step="0.001" />
+            <span class="val mono" id="atkVal">0.010</span>
+          </label>
+          <label class="control">
+            Decay
+            <input id="dec" type="range" min="0.001" max="1.0" value="0.08" step="0.001" />
+            <span class="val mono" id="decVal">0.080</span>
+          </label>
+          <label class="control">
+            Sustain
+            <input id="sus" type="range" min="0.02" max="1.0" value="0.25" step="0.01" />
+            <span class="val mono" id="susVal">0.25</span>
+          </label>
+          <label class="control">
+            Release
+            <input id="rel" type="range" min="0.01" max="2.0" value="0.12" step="0.01" />
+            <span class="val mono" id="relVal">0.12</span>
+          </label>
+        </div>
+
+        <h2 class="panelTitle">Additive</h2>
+        <div class="panelGrid">
+          <label class="control">
+            Partials
+            <input id="partials" type="range" min="3" max="10" value="3" step="1" />
+            <span class="val mono" id="partialsVal">3</span>
+          </label>
+          <label class="control">
+            Falloff
+            <input id="falloff" type="range" min="0.2" max="2.0" value="1.0" step="0.05" />
+            <span class="val mono" id="falloffVal">1.00</span>
+          </label>
+        </div>
+
+        <h2 class="panelTitle">AM</h2>
+        <div class="panelGrid">
+          <label class="control">
+            Mod Freq (Hz)
+            <input id="amFreq" type="range" min="0.5" max="60" value="12" step="0.1" />
+            <span class="val mono" id="amFreqVal">12.0</span>
+          </label>
+          <label class="control">
+            Depth
+            <input id="amDepth" type="range" min="0" max="1" value="0.8" step="0.01" />
+            <span class="val mono" id="amDepthVal">0.80</span>
+          </label>
+        </div>
+
+        <h2 class="panelTitle">FM</h2>
+        <div class="panelGrid">
+          <label class="control">
+            Ratio
+            <input id="fmRatio" type="range" min="0.25" max="10" value="2" step="0.05" />
+            <span class="val mono" id="fmRatioVal">2.00</span>
+          </label>
+          <label class="control">
+            Index
+            <input id="fmIndex" type="range" min="0" max="20" value="2" step="0.1" />
+            <span class="val mono" id="fmIndexVal">2.0</span>
+          </label>
+        </div>
+
+        <h2 class="panelTitle">LFO (Next steps)</h2>
+        <div class="panelGrid">
+          <label class="control">
+            LFO On
+            <input id="lfoOn" type="checkbox" checked />
+          </label>
+
+          <label class="control">
+            Target
+            <select id="lfoTarget">
+              <option value="vibrato">vibrato (pitch)</option>
+              <option value="tremolo">tremolo (amp)</option>
+            </select>
+          </label>
+
+          <label class="control">
+            Rate (Hz)
+            <input id="lfoRate" type="range" min="0.1" max="12" value="5" step="0.1" />
+            <span class="val mono" id="lfoRateVal">5.0</span>
+          </label>
+
+          <label class="control">
+            Depth
+            <input id="lfoDepth" type="range" min="0" max="100" value="20" step="1" />
+            <span class="val mono" id="lfoDepthVal">20</span>
+          </label>
+        </div>
+
+        <h2 class="panelTitle">Mix</h2>
+        <div class="panelGrid">
+          <label class="control">
+            Add
+            <input id="mixAdd" type="range" min="0" max="1" value="0.34" step="0.01" />
+            <span class="val mono" id="mixAddVal">0.34</span>
+          </label>
+          <label class="control">
+            AM
+            <input id="mixAM" type="range" min="0" max="1" value="0.33" step="0.01" />
+            <span class="val mono" id="mixAMVal">0.33</span>
+          </label>
+          <label class="control">
+            FM
+            <input id="mixFM" type="range" min="0" max="1" value="0.33" step="0.01" />
+            <span class="val mono" id="mixFMVal">0.33</span>
+          </label>
+        </div>
+      </section>
+
+      <div id="keyboard" class="keyboard"></div>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
